@@ -9,6 +9,12 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+  # Flake evaluation is pure, so NIXPKGS_ALLOW_INSECURE=1 in the environment is
+  # ignored (it would need `--impure`): insecure packages have to be permitted
+  # here. Drop an entry once nixpkgs ships a version that is no longer marked.
+  nixpkgs.config.permittedInsecurePackages = [
+    "rider-2026.2.4" # CVE-2026-111497, https://github.com/NixOS/nixpkgs/issues/590447
+  ];
   # Package fixes, own packages (pkgs/), `pkgs.master` — see overlays/default.nix.
   nixpkgs.overlays = import ../../overlays { inherit inputs; };
 
