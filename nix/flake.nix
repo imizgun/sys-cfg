@@ -20,10 +20,10 @@
     
     nls.url = "github:nolight132/nls";
     
-    sonora = {
-      url = "github:sonorahq/sonora/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No `inputs.nixpkgs.follows`: sonora has to build against its own locked
+    # nixpkgs, otherwise its store path differs from what sonora.cachix.org
+    # serves and every update rebuilds it from source.
+    sonora.url = "github:sonorahq/sonora/stable";
     
     wayzoomy.url = "github:nolight132/wayzoomy";
     
