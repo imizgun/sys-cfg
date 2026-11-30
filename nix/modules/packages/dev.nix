@@ -28,6 +28,7 @@ in
     bun
     dotnet-sdk_11
     dotnet-ef
+    ninja
 
     # embedded (ESP32)
     espup # patched, see overlays/fixes.nix
