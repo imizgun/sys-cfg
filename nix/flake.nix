@@ -20,10 +20,12 @@
     
     nls.url = "github:nolight132/nls";
     
-    sonora = {
-      url = "github:sonorahq/sonora/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No `inputs.nixpkgs.follows`: sonora builds itself from source with crane,
+    # and its CI pushes that build to sonora.cachix.org (key in modules/core/nix.nix)
+    # against the nixpkgs its own flake.lock pins. Repointing it at ours changes every
+    # buildInput's store path, so the derivation hash no longer matches the cache and
+    # the whole Rust tree compiles locally. Leave it on its own nixpkgs.
+    sonora.url = "github:sonorahq/sonora/stable";
     
     wayzoomy.url = "github:nolight132/wayzoomy";
     

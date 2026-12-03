@@ -13,7 +13,7 @@ in
     claude-code
     t3code
     stm32cubemx
-    yaak # patched, see overlays/fixes.nix
+    yaak
 
     # toolchains
     rustup

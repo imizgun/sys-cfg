@@ -1,7 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[░▒▓](os_bg)\
+[╭─](frame)\
+[](fg:os_bg)\
 $os\
 [](bg:dir_bg fg:os_bg)\
 $directory\
@@ -22,7 +23,7 @@ ${custom.venv}\
 [](fg:lang_bg bg:time_bg)\
 $time\
 [ ](fg:time_bg)\
-\n$character"""
+\n[╰─](frame)$character"""
 
 right_format = "$cmd_duration"
 palette = "emerald"
@@ -174,4 +175,5 @@ venv_fg = "#ecfeff"
 time_bg = "#042f2e"
 time_fg = "#5eead4"
 prompt = "#34d399"
+frame = "#34d399"
 duration = "#2dd4bf"
