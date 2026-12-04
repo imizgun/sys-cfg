@@ -11,12 +11,12 @@
         match app-id="org.telegram.desktop*"
         match app-id="org.gnome.Nautilus"
         match app-id="discord"
-
-        opacity 0.75
-
+        
         background-effect {
+            xray false
             blur true
         }
+        opacity 0.75
     }
 
     layer-rule {
@@ -25,7 +25,6 @@
     }
 
     layer-rule {
-        match namespace="^noctalia-(panel|attached-panel|dock|bar-.*|notification|osd|backdrop)$"
         match namespace="vicinae"
         
         background-effect {

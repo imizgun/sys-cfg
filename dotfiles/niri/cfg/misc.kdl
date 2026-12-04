@@ -1,8 +1,12 @@
     prefer-no-csd
     screenshot-path null
 
-    // environment {} is generated per host by nix/modules/desktop/niri.nix
-    // into ./env.kdl — GDK_SCALE differs between the laptop and the PC.
+    blur {
+        passes 3
+        offset 2.5
+        noise 0.07
+        saturation 2.0
+    }
 
     cursor {
         xcursor-theme "capitaine-cursors"
