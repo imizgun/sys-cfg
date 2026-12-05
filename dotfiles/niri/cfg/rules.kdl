@@ -19,6 +19,19 @@
         opacity 0.75
     }
 
+    // Keeps Telegram's media viewer from grabbing focus on xdg-activation
+    // (it's the window that gets activated on a notification/tray click,
+    // instead of the chat window, because of debug's
+    // honor-xdg-activation-with-invalid-serial in misc.kdl).
+    //
+    // Commented out: `on-xdg-activate` is only on niri main ("Since: next
+    // release" in the wiki), not in 26.04 from nixpkgs, so `niri validate`
+    // rejects the node. Re-enable once niri > 26.04 is in use.
+    // window-rule {
+    //     match app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
+    //     on-xdg-activate "ignore"
+    // }
+
     layer-rule {
         match namespace="^noctalia-wallpaper$"
         place-within-backdrop true

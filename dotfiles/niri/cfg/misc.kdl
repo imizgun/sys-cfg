@@ -4,7 +4,7 @@
     blur {
         passes 3
         offset 2.5
-        noise 0.07
+        noise 0.08
         saturation 2.0
     }
 
