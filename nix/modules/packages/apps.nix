@@ -7,7 +7,7 @@ in
   hm.home.packages = with pkgs; [
     # chat
     telegram-desktop
-    discord
+    # discord/equibop: modules/programs/discord.nix (nixcord)
 
     # media
     loupe
