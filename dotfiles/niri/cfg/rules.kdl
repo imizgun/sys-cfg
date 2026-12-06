@@ -16,7 +16,7 @@
             xray false
             blur true
         }
-        opacity 0.75
+        opacity 0.8
     }
 
     // Keeps Telegram's media viewer from grabbing focus on xdg-activation

@@ -43,7 +43,8 @@ modules/
   core/                   nix (+nh, overlays), home (HM setup), boot, locale, networking, users
   hardware/               audio, bluetooth, power, storage, snapshots, udev, virt
   desktop/                session, niri, noctalia, fonts
-  programs/               fish, ghostty, nautilus, helix, direnv, jdk, kitty, vicinae, steam
+  programs/               fish, ghostty, nautilus, helix, direnv, jdk, kitty, vicinae, steam,
+                          claude-code
   theme/                  gtk, cursor
   packages/               plain package lists: base (system), browsers, dev, apps,
                           games (PC only), photo (laptop only)

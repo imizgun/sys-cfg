@@ -8,3 +8,9 @@ gtk-single-instance = true
 # Keep the background instance alive after the last window closes, otherwise
 # the next window would cold-start GTK again.
 quit-after-last-window-closed = false
+
+# SSH: пробрасывать/устанавливать terminfo на удалённых хостах, иначе nano/htop
+# падают с `Error opening terminal: xterm-ghostty`.
+# ssh-terminfo — заливает xterm-ghostty на хост при первом подключении,
+# ssh-env — фолбэк TERM=xterm-256color, если tic/infocmp недоступны.
+shell-integration-features = cursor,title,ssh-env,ssh-terminfo

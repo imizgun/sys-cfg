@@ -10,7 +10,6 @@ in
     jetbrains.rust-rover
     jetbrains.rider
     jetbrains.idea
-    claude-code
     t3code
     stm32cubemx
     yaak

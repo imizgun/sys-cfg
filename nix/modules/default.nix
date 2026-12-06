@@ -39,6 +39,7 @@
     ./programs/jdk.nix
     ./programs/kitty.nix
     ./programs/vicinae.nix
+    ./programs/claude-code.nix
     ./programs/steam.nix
 
     # services: background daemons
