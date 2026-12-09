@@ -7,9 +7,6 @@
 { inputs }:
 
 [
-  # pkgs.millennium-steam (programs/steam.nix)
-  inputs.millennium.overlays.default
-
   # Own packages: every pkgs/<name>.nix (or pkgs/<name>/package.nix) becomes
   # pkgs.<name>, like nixpkgs' pkgs/by-name.
   (final: prev:

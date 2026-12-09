@@ -31,8 +31,6 @@
       url = "github:imizgun/ricture";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
 
     # Home Manager module for Discord clients and their mods (Equicord /
     # Vencord): plugins, themes and quickCss declared in Nix instead of
