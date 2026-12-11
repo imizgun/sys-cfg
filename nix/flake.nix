@@ -31,15 +31,6 @@
       url = "github:imizgun/ricture";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Home Manager module for Discord clients and their mods (Equicord /
-    # Vencord): plugins, themes and quickCss declared in Nix instead of
-    # clicked in the client's UI (modules/programs/discord.nix).
-    nixcord = {
-      url = "github:4evy/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

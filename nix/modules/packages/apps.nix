@@ -7,7 +7,7 @@ in
   hm.home.packages = with pkgs; [
     # chat
     telegram-desktop
-    # discord/equibop: modules/programs/discord.nix (nixcord)
+    # discord: modules/programs/sunbird.nix (Discord Phoenix + Sunbird)
 
     # media
     loupe
@@ -18,6 +18,7 @@ in
     # office / notes
     onlyoffice-desktopeditors
     obsidian
+    hammer-editor
     photocraft
     wordcraft
 

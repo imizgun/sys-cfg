@@ -1,9 +1,6 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+# NixOS module (see modules/default.nix): the user side lives in `hm.imports`
+# below, where Home Manager's own `config` and `lib.hm` are in scope.
+{ pkgs, ... }:
 
 let
   phoenixVersion = "0.1.0.2498";
@@ -143,47 +140,56 @@ let
     '';
   };
 
-  sunbirdHome = "${config.xdg.dataHome}/discord-phoenix/sunbird";
-
-  defaultLauncherConf = pkgs.writeText "sunbird-launcher.conf" ''
-    onboarded=true
-    auto_start=false
-    start_minimized=false
-    auto_update=false
-    patch_build_expiry=true
-    developer_mode=false
-    channel=stable
-  '';
-
-  defaultThemesJson = pkgs.writeText "sunbird-themes.json" (
-    builtins.toJSON {
-      active = "rosepuccin.theme.css";
-    }
-  );
 in
 {
-  home.packages = [ sunbird ];
+  hm.imports = [
+    (
+      { config, lib, ... }:
+      let
+        sunbirdHome = "${config.xdg.dataHome}/discord-phoenix/sunbird";
 
-  xdg.dataFile = {
-    "discord-phoenix/sunbird/plugins/desktop-themes.wasm".source =
-      "${sunbirdAssets}/desktop-themes.wasm";
-    "discord-phoenix/sunbird/plugins/fakenitro.wasm".source = "${sunbirdAssets}/fakenitro.wasm";
-    "discord-phoenix/sunbird/plugins/native-titlebar.wasm".source =
-      "${sunbirdAssets}/native-titlebar.wasm";
-    "discord-phoenix/sunbird/plugins/no-telemetry.wasm".source = "${sunbirdAssets}/no-telemetry.wasm";
-    "discord-phoenix/sunbird/plugins/scroll-speed-fix.wasm".source =
-      "${sunbirdAssets}/scroll-speed-fix.wasm";
-    "discord-phoenix/sunbird/plugins/silent-typing.wasm".source = "${sunbirdAssets}/silent-typing.wasm";
-  };
+        defaultLauncherConf = pkgs.writeText "sunbird-launcher.conf" ''
+          onboarded=true
+          auto_start=false
+          start_minimized=false
+          auto_update=false
+          patch_build_expiry=true
+          developer_mode=false
+          channel=stable
+        '';
 
-  # Seed mutable Sunbird state once so Sunbird's settings UI can update it without fighting read-only store links.
-  home.activation.sunbirdConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run mkdir -p "${sunbirdHome}/themes"
-    if [ ! -e "${sunbirdHome}/launcher.conf" ]; then
-      run install -m 644 "${defaultLauncherConf}" "${sunbirdHome}/launcher.conf"
-    fi
-    if [ ! -e "${sunbirdHome}/themes.json" ]; then
-      run install -m 644 "${defaultThemesJson}" "${sunbirdHome}/themes.json"
-    fi
-  '';
+        defaultThemesJson = pkgs.writeText "sunbird-themes.json" (
+          builtins.toJSON {
+            active = "rosepuccin.theme.css";
+          }
+        );
+      in
+      {
+        home.packages = [ sunbird ];
+
+        xdg.dataFile = {
+          "discord-phoenix/sunbird/plugins/desktop-themes.wasm".source =
+            "${sunbirdAssets}/desktop-themes.wasm";
+          "discord-phoenix/sunbird/plugins/fakenitro.wasm".source = "${sunbirdAssets}/fakenitro.wasm";
+          "discord-phoenix/sunbird/plugins/native-titlebar.wasm".source =
+            "${sunbirdAssets}/native-titlebar.wasm";
+          "discord-phoenix/sunbird/plugins/no-telemetry.wasm".source = "${sunbirdAssets}/no-telemetry.wasm";
+          "discord-phoenix/sunbird/plugins/scroll-speed-fix.wasm".source =
+            "${sunbirdAssets}/scroll-speed-fix.wasm";
+          "discord-phoenix/sunbird/plugins/silent-typing.wasm".source = "${sunbirdAssets}/silent-typing.wasm";
+        };
+
+        # Seed mutable Sunbird state once so Sunbird's settings UI can update it without fighting read-only store links.
+        home.activation.sunbirdConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run mkdir -p "${sunbirdHome}/themes"
+          if [ ! -e "${sunbirdHome}/launcher.conf" ]; then
+            run install -m 644 "${defaultLauncherConf}" "${sunbirdHome}/launcher.conf"
+          fi
+          if [ ! -e "${sunbirdHome}/themes.json" ]; then
+            run install -m 644 "${defaultThemesJson}" "${sunbirdHome}/themes.json"
+          fi
+        '';
+      }
+    )
+  ];
 }
