@@ -42,6 +42,7 @@
     ./programs/claude-code.nix
     ./programs/steam.nix
     ./programs/sunbird.nix
+    ./programs/appimage.nix
 
     # services: background daemons
     ./services/postgresql.nix
