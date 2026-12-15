@@ -12,12 +12,14 @@
         match app-id="org.gnome.Nautilus"
         match app-id="com.discord.libdiscord"
         match app-id="io.github.lgse.Strata"
+
+        draw-border-with-background false
         
         background-effect {
             xray false
             blur true
         }
-        opacity 0.8
+        opacity 0.85
     }
 
     // Keeps Telegram's media viewer from grabbing focus on xdg-activation
