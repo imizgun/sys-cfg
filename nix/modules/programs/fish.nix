@@ -23,6 +23,21 @@
       }
     ];
     functions = {
+      # pkgs/*.nix pin an upstream release by version+hash, so `nix flake
+      # update` can't move them. This asks each one's upstream (GitHub
+      # releases/tags) for its newest version and rewrites version+hash in
+      # place; review the diff it prints, then `nix-rebuild`.
+      nix-update-pkgs = ''
+        set -l flake $NH_FLAKE
+        test -n "$flake"; or set flake $HOME/sys-cfg/nix
+        for file in $flake/pkgs/*.nix
+          set -l name (basename $file .nix)
+          echo "==> $name"
+          nix run nixpkgs#nix-update -- --flake $name
+        end
+        git -C $flake diff -- pkgs
+      '';
+
       # `nix develop` / `nix shell` open fish instead of bash.
       nix = ''
         if status is-interactive

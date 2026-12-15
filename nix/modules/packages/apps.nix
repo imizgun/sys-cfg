@@ -19,6 +19,8 @@ in
     onlyoffice-desktopeditors
     obsidian
     hammer-editor
+    # pkgs/strata.nix: upstream's release binary, not its flake's source build
+    strata
     photocraft
     wordcraft
 
@@ -26,6 +28,5 @@ in
     inputs.sonora.packages.${system}.default
     inputs.ricture.packages.${system}.default
     inputs.wayzoomy.packages.${system}.default
-    inputs.strata.packages.${system}.default
   ];
 }

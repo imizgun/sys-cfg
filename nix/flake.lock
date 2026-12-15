@@ -140,22 +140,6 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_5": {
-      "locked": {
         "lastModified": 1785692966,
         "narHash": "sha256-vUfIeBEfpbAfZ5zjgIkYk7eHBeVfCYVjLbWnMkseYnk=",
         "owner": "NixOS",
@@ -217,7 +201,6 @@
         "nls": "nls",
         "ricture": "ricture",
         "sonora": "sonora",
-        "strata": "strata",
         "wayzoomy": "wayzoomy",
         "zen-browser": "zen-browser"
       }
@@ -264,24 +247,6 @@
         "type": "github"
       }
     },
-    "strata": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_4"
-      },
-      "locked": {
-        "lastModified": 1797356684,
-        "narHash": "sha256-qZsrrBXIraxGjT2AjVs7PkhNEJeTGGXyHp1zGu4paSs=",
-        "owner": "lgse",
-        "repo": "strata",
-        "rev": "f3265e7ca2672601f24aa1c448ab866e7476d53c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lgse",
-        "repo": "strata",
-        "type": "github"
-      }
-    },
     "systems": {
       "locked": {
         "lastModified": 1681028828,
@@ -299,7 +264,7 @@
     },
     "wayzoomy": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1789817658,
