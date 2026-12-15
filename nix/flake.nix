@@ -31,6 +31,8 @@
       url = "github:imizgun/ricture";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    strata.url = "github:lgse/strata";
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

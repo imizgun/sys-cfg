@@ -11,6 +11,7 @@
         match app-id="org.telegram.desktop*"
         match app-id="org.gnome.Nautilus"
         match app-id="com.discord.libdiscord"
+        match app-id="io.github.lgse.Strata"
         
         background-effect {
             xray false

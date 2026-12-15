@@ -25,6 +25,10 @@ in
     enable = true;
     settings = {
       animation = "colormix";
+      # nixpkgs' ly module reads finalConfig.tty for the display-manager unit's
+      # TTYPath but no longer provides a default -> eval fails without this.
+      # 2 is ly's own upstream default.
+      tty = 2;
     } // lyColors;
   };
 

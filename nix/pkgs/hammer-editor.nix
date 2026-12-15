@@ -1,10 +1,8 @@
-# Upstream's prebuilt jpackage app-image. Not in nixpkgs: the package request
-# (NixOS/nixpkgs#422824) was closed when package requests were dropped, and
-# nobody wrote the PR. Building from source would mean Gradle 9 + Kotlin
-# Multiplatform (android/ios/wear modules, Android SDK) behind a mitm-cache
-# deps.json that has to be regenerated on every bump — upstream's own flatpak
-# manifest builds with `--share=network`, so there is no offline recipe to
-# borrow.
+# Upstream's prebuilt jpackage app-image. Building from source would mean
+# Gradle 9 + Kotlin Multiplatform (android/ios/wear modules, Android SDK)
+# behind a mitm-cache deps.json that has to be regenerated on every bump —
+# upstream's own flatpak manifest builds with `--share=network`, so there is no
+# offline recipe to borrow.
 {
   lib,
   stdenv,
@@ -48,16 +46,19 @@ let
     sources.${stdenv.hostPlatform.system}
       or (throw "hammer-editor: unsupported platform ${stdenv.hostPlatform.system}");
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "hammer-editor";
   version = "4.0.3";
 
   src = fetchurl {
-    url = "https://github.com/Darkrock-Studios/hammer-editor/releases/download/v${version}/hammer-${source.suffix}.tar.gz";
+    url = "https://github.com/Darkrock-Studios/hammer-editor/releases/download/v${finalAttrs.version}/hammer-${source.suffix}.tar.gz";
     inherit (source) hash;
   };
 
   sourceRoot = "hammer";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoPatchelfHook
@@ -129,10 +130,11 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Simple tool for building stories";
     homepage = "https://github.com/Darkrock-Studios/hammer-editor";
-    changelog = "https://github.com/Darkrock-Studios/hammer-editor/releases/tag/v${version}";
+    changelog = "https://github.com/Darkrock-Studios/hammer-editor/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     mainProgram = "hammer";
+    maintainers = with lib.maintainers; [ imizgun ];
     platforms = lib.attrNames sources;
   };
-}
+})

@@ -26,5 +26,6 @@ in
     inputs.sonora.packages.${system}.default
     inputs.ricture.packages.${system}.default
     inputs.wayzoomy.packages.${system}.default
+    inputs.strata.packages.${system}.default
   ];
 }
