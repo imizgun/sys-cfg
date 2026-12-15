@@ -127,9 +127,14 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
-  postFixup = ''
-    patchelf --add-rpath "${lib.makeLibraryPath loadedLibraries}" $out/bin/.strata-wrapped
-  '';
+  # Appended to the RPATH of everything autoPatchelf touches. A `postFixup`
+  # patchelf call would be undone here: runHook runs the postFixup attribute
+  # before postFixupHooks, and autoPatchelf (a postFixupHook) then *sets* the
+  # RPATH to what it found itself.
+  # getLib: auto-patchelf appends a plain "/lib" to each entry, so a package
+  # whose default output isn't the library one (fontconfig -> bin) would
+  # otherwise contribute a path that doesn't exist.
+  runtimeDependencies = map lib.getLib loadedLibraries;
 
   meta = {
     description = "Keyboard-first file manager for Linux (upstream release build)";

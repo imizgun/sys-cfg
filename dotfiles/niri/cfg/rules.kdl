@@ -9,6 +9,15 @@
         match app-id="kitty"
         match app-id="sonora"
         match app-id="org.telegram.desktop*"
+
+        background-effect {
+            xray false
+            blur true
+        }
+        opacity 0.85
+    }
+
+    window-rule {
         match app-id="org.gnome.Nautilus"
         match app-id="com.discord.libdiscord"
         match app-id="io.github.lgse.Strata"
