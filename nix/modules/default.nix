@@ -39,6 +39,7 @@
     ./programs/kitty.nix
     ./programs/vicinae.nix
     ./programs/claude-code.nix
+    ./programs/codex.nix
     ./programs/steam.nix
     ./programs/sunbird.nix
     ./programs/appimage.nix
