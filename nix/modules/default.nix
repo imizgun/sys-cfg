@@ -39,6 +39,7 @@
     ./programs/kitty.nix
     ./programs/vicinae.nix
     ./programs/claude-code.nix
+    ./programs/codex.nix
     ./programs/steam.nix
     # Swapped out for pkgs.equibop (packages/apps.nix) while Discord Phoenix's
     # builds need chasing: each one stops working 14 days after its stamp, and
