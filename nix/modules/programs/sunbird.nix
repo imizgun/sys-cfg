@@ -3,17 +3,35 @@
 { pkgs, ... }:
 
 let
-  phoenixVersion = "0.1.0.2498";
-  sunbirdVersion = "0.8.0";
+  # Discord Phoenix is shipped as a brotli-compressed `.distro` tarball, pinned
+  # here to the build Sunbird itself pins in https://assets.sunbird.tools/discord.json
+  # (`distros.linux-x86_64`). Phoenix is on the `stable` channel now, so the
+  # build no longer carries a date stamp that makes it refuse to start; the old
+  # `development` builds expired a couple of weeks after release.
+  #
+  # To update: read that discord.json for the distro version/url/sha256, and
+  # https://github.com/sunbird-tools/sunbird/releases/latest for Sunbird. The
+  # `discord_loaders` map in Sunbird's version.json lists builds the newest
+  # loader dropped, so keep the two in step rather than bumping one alone.
+  phoenixVersion = "2.0.101321";
+  sunbirdVersion = "0.8.5";
+  # fakenitro and friends moved out of Sunbird's own site tarball into
+  # https://github.com/sunbird-tools/plugins.
+  sunbirdPluginsVersion = "0.5.1";
 
   phoenixDistro = pkgs.fetchurl {
-    url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
-    hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c=";
+    url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/${phoenixVersion}/full.distro";
+    hash = "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=";
   };
 
   sunbirdSite = pkgs.fetchurl {
     url = "https://github.com/sunbird-tools/sunbird/releases/download/v${sunbirdVersion}/site.tar.gz";
-    hash = "sha256-aCJgeBFKYbQClWjSZNtDOwjdQzTLHWqt303ETGdjBV8=";
+    hash = "sha256-vBFBAgF/J5qO6DpEYQ6GCUAtp5Q5kuys1qECgP8RVbs=";
+  };
+
+  fakenitroPlugin = pkgs.fetchurl {
+    url = "https://github.com/sunbird-tools/plugins/releases/download/v${sunbirdPluginsVersion}/fakenitro.wasm";
+    hash = "sha256-MX//h1juyHsDyqW4dIkhWMn78f1U+Lh9rWRwJHk5B+w=";
   };
 
   discordPhoenix =
@@ -31,11 +49,22 @@ let
     tar -xzf "${sunbirdSite}" -C "$out" --strip-components=1 \
       plugins/libphoenix-linux-x86_64.so \
       plugins/desktop-themes.wasm \
-      plugins/fakenitro.wasm \
       plugins/native-titlebar.wasm \
       plugins/no-telemetry.wasm \
       plugins/scroll-speed-fix.wasm \
       plugins/silent-typing.wasm
+    cp "${fakenitroPlugin}" "$out/fakenitro.wasm"
+  '';
+
+  # Discord's own packages carry no icon (only the AppImage installed one), and
+  # the stable `.distro` dropped share/icons, so ship Sunbird's own logo —
+  # the same square SVG its installer writes (scripts/sunbird-linux.sh).
+  sunbirdIcon = pkgs.writeText "tools.sunbird.Sunbird.svg" ''
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="#2b2d31"/>
+      <circle cx="74" cy="36" r="17" fill="#f2b04e"/>
+      <path d="M16 82 C 35 56, 52 56, 63 74 C 74 56, 91 54, 105 66" fill="none" stroke="#f2f2f0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   '';
 
   sunbirdDesktopItem = pkgs.makeDesktopItem {
@@ -43,7 +72,7 @@ let
     desktopName = "Sunbird";
     genericName = "Internet Messenger";
     comment = "Discord Phoenix with Sunbird";
-    icon = "com.discord.libdiscord";
+    icon = "tools.sunbird.Sunbird";
     exec = "sunbird %u";
     terminal = false;
     startupNotify = true;
@@ -52,6 +81,7 @@ let
       "Network"
       "InstantMessaging"
     ];
+    mimeTypes = [ "x-scheme-handler/discord" ];
   };
 
   # Discord Phoenix bundles a native GPUI binary plus CEF helpers and dynamically loads
@@ -134,8 +164,13 @@ let
     '';
 
     extraInstallCommands = ''
-      mkdir -p "$out/share/applications" "$out/share/icons"
-      cp -r "${discordPhoenix}/share/icons/"* "$out/share/icons/"
+      mkdir -p "$out/share/applications" "$out/share/icons/hicolor/scalable/apps"
+      install -m 644 "${sunbirdIcon}" \
+        "$out/share/icons/hicolor/scalable/apps/tools.sunbird.Sunbird.svg"
+      # Only Discord's AppImage ever carried icons; copy them when a build has them.
+      if [ -d "${discordPhoenix}/share/icons" ]; then
+        cp -r "${discordPhoenix}/share/icons/"* "$out/share/icons/"
+      fi
       cp "${sunbirdDesktopItem}/share/applications/sunbird.desktop" "$out/share/applications/"
     '';
   };

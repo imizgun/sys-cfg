@@ -31,6 +31,12 @@
         opacity 0.85
     }
 
+    window-rule {
+        match app-id="zelium-dev"
+
+        draw-border-with-background false
+    }
+
     // Keeps Telegram's media viewer from grabbing focus on xdg-activation
     // (it's the window that gets activated on a notification/tray click,
     // instead of the chat window, because of debug's
