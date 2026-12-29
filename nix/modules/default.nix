@@ -41,7 +41,10 @@
     ./programs/claude-code.nix
     ./programs/codex.nix
     ./programs/steam.nix
-    ./programs/sunbird.nix
+    # Swapped out for pkgs.equibop (packages/apps.nix) while Discord Phoenix's
+    # builds need chasing: each one stops working 14 days after its stamp, and
+    # only Sunbird's loader patch carries it past that. Re-import to go back.
+    # ./programs/sunbird.nix
     ./programs/appimage.nix
 
     # services: background daemons

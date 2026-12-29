@@ -7,6 +7,7 @@ in
   hm.home.packages = with pkgs; [
     # editors / IDEs
     zed-editor
+    rscode # own package, pkgs/rscode.nix (upstream's GitHub release build)
     jetbrains.rust-rover
     jetbrains.rider
     jetbrains.idea

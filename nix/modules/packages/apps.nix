@@ -7,7 +7,9 @@ in
   hm.home.packages = with pkgs; [
     # chat
     telegram-desktop
-    # discord: modules/programs/sunbird.nix (Discord Phoenix + Sunbird)
+    # discord: Vencord-patched Electron client, no build to keep in step.
+    # modules/programs/sunbird.nix has the Discord Phoenix + Sunbird setup.
+    equibop
 
     # media
     loupe
