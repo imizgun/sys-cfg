@@ -8,7 +8,7 @@
   # directory (settings.local.json, projects/, sessions/, credentials) stays
   # writable state — only this one file is a symlink into the store.
   #
-  # It is therefore read-only: edit dotfiles/claude/CLAUDE.md and rebuild
+  # It is therefore read-only: edit dotfiles/agents/AGENTS.md and rebuild
   # instead of `/memory` or asking Claude to change the file in place.
-  hm.home.file.".claude/CLAUDE.md".source = "${dotfiles}/claude/CLAUDE.md";
+  hm.home.file.".claude/CLAUDE.md".source = "${dotfiles}/agents/AGENTS.md";
 }

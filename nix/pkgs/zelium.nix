@@ -90,11 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
   # The "dev" tag is a rolling asset: upstream replaces zelium-dev.tar.zst in
   # place, so the date is the version and the hash has to be refreshed by hand
   # (nix-prefetch-url <url>) when you want a newer build.
-  version = "0-unstable-2026-12-14";
+  version = "0-unstable-2026-12-19";
 
   src = fetchurl {
     url = "https://github.com/zeliumhq/zelium/releases/download/dev/zelium-dev.tar.zst";
-    hash = "sha256-gDgKCKzOmBukd7KSNizfONPfUbLW/6R1PcBHMzr2sfg=";
+    hash = "sha256-XMdT3ctLWJ6w0zzcxnzAcETC/XxNyfbCMlp9Qnkirag=";
   };
 
   nativeBuildInputs = [
