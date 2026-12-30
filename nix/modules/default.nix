@@ -49,6 +49,7 @@
 
     # services: background daemons
     ./services/postgresql.nix
+    ./services/tailscale.nix
 
     # theme: appearance, shared across GTK/niri/cursor
     ./theme/gtk.nix

@@ -45,6 +45,7 @@ modules/
   desktop/                session, niri, noctalia, fonts
   programs/               fish, ghostty, nautilus, helix, direnv, jdk, kitty, vicinae, steam,
                           claude-code
+  services/               postgresql, tailscale
   theme/                  gtk, cursor
   packages/               plain package lists: base (system), browsers, dev, apps,
                           games (PC only), photo (laptop only)
