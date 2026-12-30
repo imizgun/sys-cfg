@@ -25,6 +25,7 @@
     # desktop: the graphical session
     ./desktop/session.nix
     ./desktop/niri.nix
+    ./desktop/umbriel.nix
     ./desktop/noctalia.nix
     ./desktop/fonts.nix
 

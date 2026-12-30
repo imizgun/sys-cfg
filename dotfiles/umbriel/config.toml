@@ -1,0 +1,24 @@
+# Only what differs from Umbriel's packaged config, which is linked as base.toml
+# (modules/desktop/umbriel.nix). Tables merge by key, so its keybinds stay.
+# Reference: https://docs.noctalia.dev/umbriel/
+
+[include]
+files = ["~/.config/umbriel/base.toml"]
+
+[general]
+autostart = ["noctalia"]
+
+[input.keyboard]
+layout = "pl,ru"
+
+[keybinds]
+"Mod+Space" = "keyboard-layout-next" # replaces scratchpad-toggle
+
+# laptop
+[output.eDP-1]
+mode = "2880x1800@90.007"
+scale = 1.75
+
+# PC
+[output.HDMI-A-1]
+mode = "1920x1080@179.998"
