@@ -12,7 +12,8 @@ in
     jetbrains.rider
     jetbrains.idea
     t3code
-    herdr
+    orca
+    herdr-desktop
     stm32cubemx
     yaak
 
