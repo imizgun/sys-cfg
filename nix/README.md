@@ -42,7 +42,7 @@ modules/
   default.nix             modules every host gets
   core/                   nix (+nh, overlays), home (HM setup), boot, locale, networking, users
   hardware/               audio, bluetooth, power, storage, snapshots, udev, virt
-  desktop/                session, niri, umbriel, noctalia, fonts
+  desktop/                session, ly, niri, umbriel, noctalia, fonts
   programs/               fish, ghostty, nautilus, helix, direnv, jdk, kitty, vicinae, steam,
                           claude-code
   services/               postgresql, tailscale
