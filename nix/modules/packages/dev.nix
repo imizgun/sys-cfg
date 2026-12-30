@@ -12,6 +12,7 @@ in
     jetbrains.rider
     jetbrains.idea
     t3code
+    herdr
     stm32cubemx
     yaak
 
