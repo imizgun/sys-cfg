@@ -20,8 +20,8 @@ binds {
     Mod+Shift+Q                         hotkey-overlay-title="Session Menu: noctalia session panel" { spawn "noctalia" "msg" "panel-toggle" "session"; }
     Mod+I				                { spawn "noctalia" "msg" "settings-toggle"; }
     Mod+SLASH				            { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-    Mod+SHIFT+S                         { spawn-sh "ricture";  }
-    Print				                { spawn-sh "ricture --fullscreen"; }
+    Mod+SHIFT+S                         { spawn "ricture"; }
+    Print                               { spawn "sss" "--area"; }
     Mod+Z repeat=false                  { spawn-sh "wayzoomy"; }
     Mod+D                               { spawn "tokativ" "toggle"; }
 

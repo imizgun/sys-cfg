@@ -4,6 +4,10 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in
 {
+  hm.xdg.configFile."sss/config.toml".text = ''
+    # Use the screenshot tool's built-in defaults.
+  '';
+
   hm.home.packages = with pkgs; [
     # chat
     telegram-desktop
@@ -28,6 +32,7 @@ in
 
     # from their own flakes (flake.nix inputs)
     inputs.sonora.packages.${system}.default
+    inputs.sss.packages.${system}.default
     inputs.ricture.packages.${system}.default
     inputs.wayzoomy.packages.${system}.default
   ];

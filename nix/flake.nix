@@ -24,6 +24,11 @@
     # nixpkgs, otherwise its store path differs from what sonora.cachix.org
     # serves and every update rebuilds it from source.
     sonora.url = "github:sonorahq/sonora/stable";
+    sss = {
+      url = "github:SergioRibera/sss";
+      # Build against the host libraries so wgpu can load its Mesa driver.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     
     wayzoomy.url = "github:nolight132/wayzoomy";
     
