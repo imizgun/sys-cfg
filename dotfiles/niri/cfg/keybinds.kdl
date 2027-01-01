@@ -60,15 +60,15 @@ binds {
     Mod+CTRL+Home                       { move-column-to-first; }
     Mod+CTRL+End                        { move-column-to-last; }
 
-    Mod+Alt+Left                      { focus-monitor-left; }
-    Mod+Alt+Right                     { focus-monitor-right; }
-    Mod+Alt+UP                        { focus-monitor-up; }
-    Mod+Alt+Down                      { focus-monitor-down; }
+    Mod+Alt+Left                        { focus-monitor-left; }
+    Mod+Alt+Right                       { focus-monitor-right; }
+    Mod+Alt+UP                          { focus-monitor-up; }
+    Mod+Alt+Down                        { focus-monitor-down; }
 
-    Mod+Alt+CTRL+Left                 { move-column-to-monitor-left; }
-    Mod+Alt+CTRL+Right                { move-column-to-monitor-right; }
-    Mod+Alt+CTRL+UP                   { move-column-to-monitor-up; }
-    Mod+Alt+CTRL+Down                 { move-column-to-monitor-down; }
+    Mod+Alt+CTRL+Left                   { move-column-to-monitor-left; }
+    Mod+Alt+CTRL+Right                  { move-column-to-monitor-right; }
+    Mod+Alt+CTRL+UP                     { move-column-to-monitor-up; }
+    Mod+Alt+CTRL+Down                   { move-column-to-monitor-down; }
 
     // ─── Workspace Switching ───
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }
@@ -128,15 +128,15 @@ binds {
     // ─── Screenshots ───
     // CTRL+Shift+1                        { screenshot; }
     // CTRL+Shift+2                        { screenshot-screen; }
-    CTRL+Shift+0                        { screenshot-window; }
+    CTRL+Shift+0                         { screenshot-window; }
 
     // ─── Emergency Escape Key ───
     // Use this when a fullscreen app blocks your keybinds.
     // It disables any active keyboard shortcut inhibitor, restoring control.
-    Mod+ESCAPE                          allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+ESCAPE                           allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // ─── Exit / Power ───
-    CTRL+ALT+Delete                     { quit; } // Also quits Niri
-    Mod+Shift+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+    CTRL+ALT+Delete                      { quit; } // Also quits Niri
+    Mod+Shift+P                          { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
     // Mod+O                               repeat=false { toggle-overview; }
 }
