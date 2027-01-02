@@ -1,0 +1,8 @@
+[[window_rule]]
+match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|kitty|sonora|org[.]telegram[.]desktop.*|org[.]gnome[.]Nautilus|com[.]discord[.]libdiscord|io[.]github[.]lgse[.]Strata)$"
+opacity = 0.85
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^vicinae$"
+blur = true

@@ -1,0 +1,12 @@
+[input.keyboard]
+layout = "pl,ru"
+
+[input.touchpad]
+natural_scroll = true
+disable_while_typing = true
+
+[input.cursor]
+theme = "capitaine-cursors"
+
+[hot_corners.top_left]
+enabled = false

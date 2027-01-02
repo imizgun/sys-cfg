@@ -1,0 +1,9 @@
+[layout]
+gap = 4
+
+[workspaces]
+back_and_forth = true
+empty_above = true
+
+[overview.spread]
+show_app_icon = true

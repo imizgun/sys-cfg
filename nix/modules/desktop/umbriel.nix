@@ -1,4 +1,4 @@
-{ config, dotfiles, ... }:
+{ config, dotfiles, pkgs, ... }:
 
 {
   # Second session next to niri, picked in ly. The nixpkgs module also sets up
@@ -7,8 +7,14 @@
 
   hm.xdg.configFile = {
     "umbriel/config.toml".source = "${dotfiles}/umbriel/config.toml";
-    # A user config replaces the packaged one entirely, so config.toml
-    # includes it from here to keep the default keybinds and rules.
-    "umbriel/base.toml".source = "${config.programs.umbriel.package}/share/umbriel/config.toml";
+    "umbriel/cfg" = {
+      source = "${dotfiles}/umbriel/cfg";
+      recursive = true;
+    };
+    # Keep the packaged defaults with the standalone Win binding removed.
+    "umbriel/base.toml".source = pkgs.runCommand "umbriel-base.toml" { } ''
+      sed '/^"Mod"[[:space:]]*=/d' \
+        ${config.programs.umbriel.package}/share/umbriel/config.toml > "$out"
+    '';
   };
 }

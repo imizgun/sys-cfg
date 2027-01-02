@@ -1,0 +1,76 @@
+[keybinds]
+"Mod+Space" = "keyboard-layout-next"
+
+# Applications and session
+"Mod+T" = "spawn ghostty +new-window"
+"Mod+R" = { action = "spawn vicinae toggle", repeat = false }
+"Mod+B" = "spawn google-chrome"
+"Mod+Ctrl+Shift+L" = "spawn noctalia msg session lock"
+"Mod+Shift+Q" = "spawn noctalia msg panel-toggle session"
+"Mod+I" = "spawn noctalia msg settings-toggle"
+"Mod+Slash" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Shift+S" = "spawn ricture"
+"Print" = "spawn sss --area"
+"Mod+Z" = { action = "spawn wayzoomy", repeat = false }
+"Mod+D" = "spawn tokativ toggle"
+"Mod+E" = "spawn strata"
+"Mod+Shift+P" = "dpms-off"
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true }
+
+# Focus and movement
+"Mod+L" = "window-focus-up"
+"Mod+K" = "window-focus-down"
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "window-move-up"
+"Mod+Ctrl+K" = "window-move-down"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+"Mod+Alt+Left" = "output-focus-left"
+"Mod+Alt+Right" = "output-focus-right"
+"Mod+Alt+Up" = "output-focus-up"
+"Mod+Alt+Down" = "output-focus-down"
+"Mod+Alt+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Alt+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Alt+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Alt+Ctrl+Down" = "column-move-to-output-down"
+
+# Workspaces
+"Mod+Up" = "workspace-previous"
+"Mod+Down" = "workspace-next"
+"Mod+Ctrl+Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+Down" = "column-move-to-workspace-next"
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
+
+# Scratchpad (send and restore shortcuts come from base.toml).
+"Mod+Alt+Space" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+Tab" = { action = "scratchpad-focus-next", repeat = false }
+
+# Layout controls
+"Mod+Alt+T" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.10"
+"Mod+Equal" = "window-modify-primary-extent +0.10"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.10"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.10"
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+G" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
