@@ -12,7 +12,13 @@
         }
 
         focus-ring {
-            width 3 
+            off
+        }
+
+        border {
+            width 2
+            active-color "#7aa3ff"
+            inactive-color "#292933"
         }
         
         struts {}

@@ -66,7 +66,7 @@
 # Layout controls
 "Alt+Tab" = "window-switcher-hold all"
 "Alt+Shift+Tab" = "window-switcher-hold all reverse"
-"Mod+Alt+T" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+Alt+T" = { action = "workspace-set-layout toggle scrolling master", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Mod+C" = "column-center"
 "Mod+Minus" = "window-modify-primary-extent -0.10"
