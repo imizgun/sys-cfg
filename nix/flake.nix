@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Bleeding edge, for single packages: `pkgs.master.<name>` (overlays/).
     # Only fetched/evaluated for packages that actually use it.
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";

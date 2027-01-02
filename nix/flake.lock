@@ -265,6 +265,26 @@
         "type": "github"
       }
     },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798886811,
+        "narHash": "sha256-74I+rShAzZJwYzcQip2mo6XAMWErjAT7x2dE57gwX3o=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "f1a916e90c9be99b5a7838459b579bb82b872f8b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "type": "github"
+      }
+    },
     "ricture": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -292,6 +312,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-master": "nixpkgs-master",
         "nls": "nls",
+        "pollen": "pollen",
         "ricture": "ricture",
         "sonora": "sonora",
         "sss": "sss",

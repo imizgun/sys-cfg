@@ -64,6 +64,8 @@
 "Mod+Shift+Tab" = { action = "scratchpad-focus-next", repeat = false }
 
 # Layout controls
+"Alt+Tab" = "window-switcher-hold all"
+"Alt+Shift+Tab" = "window-switcher-hold all reverse"
 "Mod+Alt+T" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Mod+C" = "column-center"
