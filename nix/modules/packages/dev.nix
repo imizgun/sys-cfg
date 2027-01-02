@@ -31,6 +31,7 @@ in
     dotnet-sdk_11
     dotnet-ef
     ninja
+    bubblewrap
 
     # embedded (ESP32)
     espup # patched, see overlays/fixes.nix
