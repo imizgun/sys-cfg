@@ -1,9 +1,31 @@
 [[window_rule]]
-match.app_id = "^(Alacritty|com[.]mitchellh[.]ghostty|kitty|sonora|org[.]telegram[.]desktop.*|org[.]gnome[.]Nautilus|com[.]discord[.]libdiscord|io[.]github[.]lgse[.]Strata)$"
-opacity = 0.85
+match.app_id = [
+    "^Alacritty$",
+    "^com[.]mitchellh[.]ghostty$",
+    "^kitty$",
+    "^sonora$",
+    "^org[.]telegram[.]desktop.*$",
+]
+blur = true
 blur_optimized = false
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = [
+    "^org[.]gnome[.]Nautilus$",
+    "^com[.]discord[.]libdiscord$",
+    "^io[.]github[.]lgse[.]Strata$",
+]
+blur = true
+blur_optimized = false
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty$"
+# An empty client blur region would otherwise override the compositor rule.
+blur_client_requests = false
 
 [[layer_rule]]
-match.namespace = "^vicinae$"
+match.namespace = "^vicinae-zone$"
 blur = true
 blur_optimized = false

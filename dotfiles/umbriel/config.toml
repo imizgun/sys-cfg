@@ -7,6 +7,7 @@ files = [
     "cfg/outputs.toml",
     "cfg/layout.toml",
     "cfg/appearance.toml",
+    "cfg/animation.toml",
     "cfg/rules.toml",
     "cfg/keybinds.toml",
 ]

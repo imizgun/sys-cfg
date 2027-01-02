@@ -50,25 +50,25 @@ binds {
     Mod+L                               { focus-window-up; }
     Mod+K                               { focus-window-down; }
 
-    Mod+CTRL+Left                       { move-column-left; }
-    Mod+CTRL+Right                      { move-column-right; }
-    Mod+CTRL+L                          { move-window-up; }
-    Mod+CTRL+K                          { move-window-down; }
+    Mod+Shift+Left                       { move-column-left; }
+    Mod+Shift+Right                      { move-column-right; }
+    Mod+Shift+L                          { move-window-up; }
+    Mod+Shift+K                          { move-window-down; }
 
     Mod+Home                            { focus-column-first; }
     Mod+End                             { focus-column-last; }
-    Mod+CTRL+Home                       { move-column-to-first; }
-    Mod+CTRL+End                        { move-column-to-last; }
+    Mod+Shift+Home                       { move-column-to-first; }
+    Mod+Shift+End                        { move-column-to-last; }
 
     Mod+Alt+Left                        { focus-monitor-left; }
     Mod+Alt+Right                       { focus-monitor-right; }
     Mod+Alt+UP                          { focus-monitor-up; }
     Mod+Alt+Down                        { focus-monitor-down; }
 
-    Mod+Alt+CTRL+Left                   { move-column-to-monitor-left; }
-    Mod+Alt+CTRL+Right                  { move-column-to-monitor-right; }
-    Mod+Alt+CTRL+UP                     { move-column-to-monitor-up; }
-    Mod+Alt+CTRL+Down                   { move-column-to-monitor-down; }
+    Mod+Alt+Shift+Left                   { move-column-to-monitor-left; }
+    Mod+Alt+Shift+Right                  { move-column-to-monitor-right; }
+    Mod+Alt+Shift+UP                     { move-column-to-monitor-up; }
+    Mod+Alt+Shift+Down                   { move-column-to-monitor-down; }
 
     // ─── Workspace Switching ───
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }

@@ -1,2 +1,8 @@
 [appearance]
 corner_radius = 12
+
+[appearance.blur]
+passes = 3
+radius = 3
+noise = 0.08
+saturation = 2.0
